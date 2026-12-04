@@ -1,0 +1,6 @@
+FACTURE 1
+Client  : louay
+Salle   : salle_A
+Date    : 01/12/2026
+Duree   : 2 h
+Montant : 45.00 TND
