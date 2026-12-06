@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-/* Une salle : nom, capacite, tarif par heure et equipements. */
+/* Une salle : nom, capacite, tarif par heure et equipements */
 typedef struct
 {
     char nom[30];
@@ -9,7 +9,8 @@ typedef struct
     float tarif;
     char equip[50];
 } Salle;
-/* Une reservation : client, salle, date, horaires, prix et statut (0 = confirmee, 1 = annulee). */
+
+/* Une reservation : client, salle, date, horaires, prix et statut (0 = confirmee, 1 = annulee) */
 typedef struct
 {
     int id;
@@ -27,10 +28,10 @@ int nbSalles = 0;
 Reservation res[99];
 int nbRes = 0;
 
-/* Lit data/tarifs.txt et remplit le tableau des salles au demarrage. */
-void chargerSalles()
+/* Lit data/prix_salles.txt et remplit le tableau des salles au demarrage */
+void lireFichierSalles()
 {
-    FILE *f = fopen("data/tarifs.txt", "r");
+    FILE *f = fopen("data/prix_salles.txt", "r");
     if (f == NULL)
         return;
     while (nbSalles < 10)
@@ -43,11 +44,11 @@ void chargerSalles()
     fclose(f);
 }
 
-/* Ecrit toutes les salles avec leurs tarifs dans data/tarifs.txt. */
-void sauvegarderSalles()
+/* Ecrit toutes les salles avec leurs tarifs dans data/prix_salles.txt */
+void ecrireFichierSalles()
 {
     int i;
-    FILE *f = fopen("data/tarifs.txt", "w");
+    FILE *f = fopen("data/prix_salles.txt", "w");
     if (f == NULL)
     {
         printf("Erreur : fichier tarifs\n");
@@ -58,8 +59,8 @@ void sauvegarderSalles()
     fclose(f);
 }
 
-/* Lit data/reservations.txt et remplit le tableau des reservations au demarrage. */
-void chargerReservations()
+/* Lit data/reservations.txt et remplit le tableau des reservations au demarrage */
+void lireFichierReservations()
 
 {
     FILE *f = fopen("data/reservations.txt", "r");
@@ -76,8 +77,8 @@ void chargerReservations()
     fclose(f);
 }
 
-/* Ecrit toutes les reservations dans data/reservations.txt (appelee apres chaque modification). */
-void sauvegarderReservations()
+/* Ecrit toutes les reservations dans data/reservations.txt (appelee apres chaque modification) */
+void ecrireFichierReservations()
 
 {
     int i;
@@ -93,8 +94,8 @@ void sauvegarderReservations()
     fclose(f);
 }
 
-/* Affiche la liste numerotee des salles : capacite, tarif et equipements. */
-void afficherSalles()
+/* Affiche la liste numerotee des salles : capacite, tarif et equipements */
+void listerSalles()
 
 {
     int i;
@@ -103,8 +104,8 @@ void afficherSalles()
                salles[i].capacite, salles[i].tarif, salles[i].equip);
 }
 
-/* Affiche toutes les reservations avec leur statut (confirmee ou annulee). */
-void afficherReservations()
+/* Affiche toutes les reservations avec leur statut (confirmee ou annulee) */
+void listerReservations()
 
 {
     int i;
@@ -121,8 +122,8 @@ void afficherReservations()
     }
 }
 
-/* Cree une reservation : demande les informations, verifie la disponibilite puis la capacite, calcule le prix et sauvegarde. */
-void reserver()
+/* Cree une reservation : demande les informations, verifie la disponibilite puis la capacite, calcule le prix et sauvegarde */
+void creerReservation()
 
 {
     Reservation r;
@@ -132,7 +133,7 @@ void reserver()
         printf("Trop de reservations\n");
         return;
     }
-    afficherSalles();
+    listerSalles();
     printf("Numero de la salle : ");
     scanf("%d", &n);
     if (n < 1 || n > nbSalles)
@@ -180,12 +181,12 @@ void reserver()
     r.statut = 0;
     res[nbRes] = r;
     nbRes++;
-    sauvegarderReservations();
+    ecrireFichierReservations();
     printf("Reservation %d enregistree. Prix : %.2f TND\n", r.id, r.prix);
 }
 
-/* Annule une reservation a partir de son numero (statut = annulee) et sauvegarde. */
-void annuler()
+/* Annule une reservation a partir de son numero (statut = annulee) et sauvegarde */
+void annulerReservation()
 
 {
     int i, id;
@@ -195,20 +196,20 @@ void annuler()
         if (res[i].id == id)
         {
             res[i].statut = 1;
-            sauvegarderReservations();
+            ecrireFichierReservations();
             printf("Reservation %d annulee\n", id);
             return;
         }
     printf("Reservation introuvable\n");
 }
 
-/* Change le tarif horaire d'une salle et sauvegarde dans data/tarifs.txt. */
-void modifierTarif()
+/* Change le tarif horaire d'une salle et sauvegarde dans data/prix_salles.txt */
+void changerTarif()
 
 {
     int n;
     float t;
-    afficherSalles();
+    listerSalles();
     printf("Numero de la salle : ");
     scanf("%d", &n);
     if (n < 1 || n > nbSalles)
@@ -219,12 +220,12 @@ void modifierTarif()
     printf("Nouveau tarif horaire : ");
     scanf("%f", &t);
     salles[n - 1].tarif = t;
-    sauvegarderSalles();
+    ecrireFichierSalles();
     printf("Tarif modifie\n");
 }
 
-/* Cree un fichier facture (data/facture_XX.txt) pour une reservation confirmee. */
-void facture()
+/* Cree un fichier facture (data/facture_XX.txt) pour une reservation confirmee */
+void creerFacture()
 
 {
     int i, id;
@@ -252,8 +253,8 @@ void facture()
     printf("Reservation introuvable ou annulee\n");
 }
 
-/* Affiche le chiffre d'affaires par salle, les reservations par mois et le classement des salles. */
-void statistiques()
+/* Affiche le chiffre d'affaires par salle, les reservations par mois et le classement des salles */
+void afficherStatistiques()
 
 {
     int i, j, t, nbPar[10], ordre[10], parMois[13] = {0};
@@ -294,16 +295,16 @@ void statistiques()
         printf("%d. %s (%d reservation(s))\n", i + 1, salles[ordre[i]].nom, nbPar[ordre[i]]);
 }
 
-/* Charge les donnees, puis affiche le menu en boucle jusqu'a ce que l'utilisateur tape 0. */
+/* Charge les donnees, puis affiche le menu en boucle jusqu'a ce que l'utilisateur tape 0 */
 int main()
 
 {
     int choix;
-    chargerSalles();
-    chargerReservations();
+    lireFichierSalles();
+    lireFichierReservations();
     if (nbSalles == 0)
     {
-        printf("Erreur : data/tarifs.txt introuvable (lancer depuis le dossier du projet)\n");
+        printf("Erreur : data/prix_salles.txt introuvable (lancer depuis le dossier du projet)\n");
         return 1;
     }
     do
@@ -317,25 +318,25 @@ int main()
         switch (choix)
         {
         case 1:
-            afficherSalles();
+            listerSalles();
             break;
         case 2:
-            reserver();
+            creerReservation();
             break;
         case 3:
-            afficherReservations();
+            listerReservations();
             break;
         case 4:
-            annuler();
+            annulerReservation();
             break;
         case 5:
-            facture();
+            creerFacture();
             break;
         case 6:
-            statistiques();
+            afficherStatistiques();
             break;
         case 7:
-            modifierTarif();
+            changerTarif();
             break;
         case 0:
             break;

@@ -32,7 +32,7 @@ gcc main.c -o programme
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | 1. Modèle de données | `struct Salle` et `struct Reservation`                                                                                        |
 | 2. Réservation       | Vérification de la disponibilité (pas de chevauchement), puis de la capacité ; prix = tarif horaire × durée                   |
-| 3. Tarifs            | Tarif propre à chaque salle, lu dans `data/tarifs.txt` ; l'option 7 modifie un tarif et le sauvegarde                         |
+| 3. Tarifs            | Tarif propre à chaque salle, lu dans `data/prix_salles.txt` ; l'option 7 modifie un tarif et le sauvegarde                    |
 | 4. Factures          | Une facture par réservation : `data/facture_01.txt`, `data/facture_02.txt`, ...                                               |
 | 5. Statistiques      | Chiffre d'affaires par salle, réservations par mois, salles classées par popularité                                           |
 | 6. Persistance       | Chargement de `data/reservations.txt` au démarrage ; sauvegarde automatique après chaque modification                         |
@@ -50,7 +50,7 @@ gcc main.c -o programme
 
 ```
 main.c                 programme complet
-data/tarifs.txt        nom capacité tarif_horaire équipements
+data/prix_salles.txt        nom capacité tarif_horaire équipements
 data/reservations.txt  créé automatiquement
 data/facture_XX.txt    créés à la demande
 ```
