@@ -161,14 +161,13 @@ void creerReservation()
         return;
     }
 
-    /* 1) disponibilite : pas de chevauchement avec une reservation confirmee */
     for (i = 0; i < nbRes; i++)
         if (res[i].statut == 0 && strcmp(res[i].salle, salles[n - 1].nom) == 0 && res[i].jour == r.jour && res[i].mois == r.mois && res[i].annee == r.annee && r.debut < res[i].fin && res[i].debut < r.fin)
         {
             printf("Salle deja reservee sur ce creneau\n");
             return;
         }
-    /* 2) capacite */
+
     if (r.nb < 1 || r.nb > salles[n - 1].capacite)
     {
         printf("Capacite insuffisante\n");
@@ -177,7 +176,7 @@ void creerReservation()
 
     r.id = nbRes + 1;
     strcpy(r.salle, salles[n - 1].nom);
-    r.prix = salles[n - 1].tarif * (r.fin - r.debut); /* tarif horaire x duree */
+    r.prix = salles[n - 1].tarif * (r.fin - r.debut);
     r.statut = 0;
     res[nbRes] = r;
     nbRes++;
