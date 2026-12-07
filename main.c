@@ -252,48 +252,6 @@ void creerFacture()
     printf("Reservation introuvable ou annulee\n");
 }
 
-/* Affiche le chiffre d'affaires par salle, les reservations par mois et le classement des salles */
-void afficherStatistiques()
-
-{
-    int i, j, t, nbPar[10], ordre[10], parMois[13] = {0};
-    float ca;
-
-    printf("\n--- Chiffre d'affaires par salle ---\n");
-    for (i = 0; i < nbSalles; i++)
-    {
-        ca = 0;
-        nbPar[i] = 0;
-        ordre[i] = i;
-        for (j = 0; j < nbRes; j++)
-            if (res[j].statut == 0 && strcmp(res[j].salle, salles[i].nom) == 0)
-            {
-                ca = ca + res[j].prix;
-                nbPar[i]++;
-            }
-        printf("%s : %.2f TND\n", salles[i].nom, ca);
-    }
-
-    printf("\n--- Reservations par mois ---\n");
-    for (j = 0; j < nbRes; j++)
-        if (res[j].statut == 0)
-            parMois[res[j].mois]++;
-    for (i = 1; i <= 12; i++)
-        if (parMois[i] > 0)
-            printf("Mois %d : %d reservation(s)\n", i, parMois[i]);
-    for (i = 0; i < nbSalles - 1; i++)
-        for (j = 0; j < nbSalles - 1 - i; j++)
-            if (nbPar[ordre[j]] < nbPar[ordre[j + 1]])
-            {
-                t = ordre[j];
-                ordre[j] = ordre[j + 1];
-                ordre[j + 1] = t;
-            }
-    printf("\n--- Salles les plus populaires ---\n");
-    for (i = 0; i < nbSalles; i++)
-        printf("%d. %s (%d reservation(s))\n", i + 1, salles[ordre[i]].nom, nbPar[ordre[i]]);
-}
-
 /* Charge les donnees, puis affiche le menu en boucle jusqu'a ce que l'utilisateur tape 0 */
 int main()
 
@@ -310,8 +268,8 @@ int main()
     {
         printf("\n****** GESTION DES RESERVATIONS *****\n");
         printf("1- Voir les salles\n2- Nouvelle reservation\n3- Voir les reservations\n");
-        printf("4- Annuler une reservation\n5- Generer une facture\n6- Statistiques\n");
-        printf("7- Modifier le tarif d'une salle\n0- Quitter\nChoix : ");
+        printf("4- Annuler une reservation\n5- Generer une facture\n");
+        printf("6- Modifier le tarif d'une salle\n0- Quitter\nChoix : ");
         if (scanf("%d", &choix) != 1)
             return 0;
         switch (choix)
@@ -332,9 +290,6 @@ int main()
             creerFacture();
             break;
         case 6:
-            afficherStatistiques();
-            break;
-        case 7:
             changerTarif();
             break;
         case 0:
